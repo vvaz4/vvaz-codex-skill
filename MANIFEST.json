@@ -1,0 +1,22 @@
+{
+  "name": "IP Commercial Design Skill",
+  "version": "4.0.0",
+  "state": "release-ready-offline-package",
+  "license": "MIT",
+  "entrypoint": "ip-graphic-design",
+  "skill_root": ".agents/skills",
+  "skills": [
+    "ip-graphic-design",
+    "product-identity-lock",
+    "character-consistency",
+    "reference-style-transfer",
+    "commercial-typography",
+    "visual-quality-review"
+  ],
+  "creation_modes": ["commercial_production", "commercial_concept", "creative_exploration"],
+  "default_layout": "autonomous",
+  "template_mode": "explicit-opt-in",
+  "cases_bundled": false,
+  "runtime_requires_history": false,
+  "core_regression": "python tests/run_all.py"
+}
