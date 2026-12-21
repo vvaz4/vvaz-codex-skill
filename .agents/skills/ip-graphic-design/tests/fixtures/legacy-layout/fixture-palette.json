@@ -1,0 +1,22 @@
+{
+  "task": "TASK_001",
+  "layout": {
+    "baseWidth": 1000
+  },
+  "retail": {
+    "paper": "#F5F2E7",
+    "warmWhite": "#FFF9EA",
+    "shell": "#E8DDF3",
+    "accent": "#8E6AC8",
+    "coral": "#994436",
+    "leek": "#346467"
+  },
+  "character": {
+    "hair": "#CEE6F4",
+    "outline": "#343040",
+    "skin": "#EDDABD",
+    "sleeve": "#A4A0D2",
+    "collar": "#433D55",
+    "blush": "#CC888D"
+  }
+}

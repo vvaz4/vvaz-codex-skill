@@ -1,0 +1,4 @@
+interface:
+  display_name: "IP Commercial Design"
+  short_description: "Design evidence-led product visuals without default templates"
+  default_prompt: "使用 $ip-graphic-design 按商品证据自主设计指定电商图，逐页选构图。仅在明确授权时沿用模板，准确文案和排版保留可编辑层。"

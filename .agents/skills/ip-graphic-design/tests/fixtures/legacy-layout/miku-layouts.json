@@ -1,0 +1,112 @@
+{
+  "project": "miku-day",
+  "plan": "fixture-plan.md",
+  "palette": "fixture-palette.json",
+  "defaultSub": "SYNTHETIC",
+  "paletteRoles": {
+    "晴空": "retail.shell",
+    "浅蓝": "character.hair",
+    "纸": "retail.paper",
+    "米白": "retail.warmWhite",
+    "红": "retail.coral",
+    "墨": "character.outline",
+    "橙": "retail.accent"
+  },
+  "paletteChecks": {
+    "retail": [
+      "paper",
+      "warmWhite",
+      "shell",
+      "accent",
+      "coral",
+      "leek"
+    ],
+    "character": [
+      "hair",
+      "outline",
+      "skin",
+      "sleeve",
+      "collar",
+      "blush"
+    ]
+  },
+  "templates": {
+    "T01": {
+      "slots": "hero 100 260 800 540",
+      "background": "晴空",
+      "title": "TEST 1",
+      "sub": "SYNTHETIC"
+    },
+    "T02": {
+      "slots": "object 100 300 800 400",
+      "background": "白",
+      "title": "TEST 2",
+      "sub": "SYNTHETIC"
+    },
+    "T03": {
+      "slots": "object 100 300 800 400",
+      "background": "米白",
+      "title": "TEST 3",
+      "sub": "SYNTHETIC"
+    },
+    "T04": {
+      "slots": "object 100 300 800 400",
+      "background": "米白",
+      "title": "TEST 4",
+      "sub": "SYNTHETIC"
+    },
+    "T05": {
+      "slots": "object 100 300 800 400",
+      "background": "米白",
+      "title": "TEST 5",
+      "sub": "SYNTHETIC"
+    },
+    "T06": {
+      "slots": "object 100 300 800 400",
+      "background": "米白",
+      "title": "TEST 6",
+      "sub": "SYNTHETIC"
+    },
+    "T07": {
+      "slots": "object 100 300 800 400",
+      "background": "米白",
+      "title": "TEST 7",
+      "sub": "SYNTHETIC"
+    },
+    "T08": {
+      "slots": "mirror 100 300 360 190;box 540 300 360 190;sticker 100 550 360 190;card 540 550 360 190",
+      "background": "米白",
+      "title": "TEST 8",
+      "sub": "SYNTHETIC"
+    },
+    "T09": {
+      "slots": "object 100 300 800 400",
+      "background": "米白",
+      "title": "TEST 9",
+      "sub": "SYNTHETIC"
+    },
+    "T10": {
+      "slots": "group 120 310 760 420",
+      "background": "米白",
+      "title": "TEST 10",
+      "sub": "SYNTHETIC"
+    },
+    "T11": {
+      "slots": "front 100 310 800 490",
+      "background": "米白",
+      "title": "TEST 11",
+      "sub": "SYNTHETIC"
+    },
+    "T12": {
+      "slots": "object 100 300 800 400",
+      "background": "米白",
+      "title": "TEST 12",
+      "sub": "SYNTHETIC"
+    }
+  },
+  "shots": {
+    "23": {
+      "slots": "back 100 320 520 400;side 650 320 250 400"
+    }
+  }
+}

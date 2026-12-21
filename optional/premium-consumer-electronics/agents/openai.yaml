@@ -1,0 +1,6 @@
+interface:
+  display_name: "Premium Consumer Electronics"
+  short_description: "按需调用旗舰消费电子摄影、技术视觉与电商设计方法"
+  default_prompt: "使用 $premium-consumer-electronics，按我提供的新商品实拍、商品事实和本次授权的视觉参考制作。"
+policy:
+  allow_implicit_invocation: false

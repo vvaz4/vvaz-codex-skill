@@ -1,0 +1,10 @@
+{
+  "version":"3.0",
+  "project":"项目名（主张前替换）",
+  "revision":"v01-pending",
+  "scope":"project",
+  "invariants":{"identity":"以批准正视图记录外轮廓、部件位置与数量；仅核可见特征。"},
+  "facts":{},
+  "views":{"front":{"state":"pending","file":null,"sha256":null,"approval":null,"checks":["identity"]}},
+  "recipes":{"front_only":["front"]}
+}

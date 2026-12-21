@@ -15,3 +15,5 @@
 > 精确局部修改。以 V1.0 无损图为基准，只把右下织带改为蓝色，其他区域不动；保留原版，交 V1.1 与差异对照。
 
 若附美术参考，标「用来学构图」「身份不能变」或「只改这里」即可；无需填完整表。只给任务也能开工。详见 [创作模式](.agents/skills/ip-graphic-design/references/CREATION_MODES.md) 与 [修改权限](.agents/skills/ip-graphic-design/references/REVISION.md)。
+
+完整 Listing、A+、全新品牌视觉或复杂设计默认先联网实看至少 10 个不同商品案例的商业视觉。单图、局部精修、成熟风格包等可按任务缩量。你也可以直接指定数量、品牌或方向。见[自适应案例研究](.agents/skills/ip-graphic-design/references/CASE_RESEARCH.md)。

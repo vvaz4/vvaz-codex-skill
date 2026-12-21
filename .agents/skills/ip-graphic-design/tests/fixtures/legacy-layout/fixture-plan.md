@@ -1,0 +1,25 @@
+# Synthetic 24-slot fixture. Not a design reference.
+|01|T01 1:1|Synthetic slot 1|Check dimensions only|
+|02|T01 1:1|Synthetic slot 2|Check dimensions only|
+|03|T02 1:1|Synthetic slot 3|Check dimensions only|
+|04|T02 1:1|Synthetic slot 4|Check dimensions only|
+|05|T02 1:1|Synthetic slot 5|Check dimensions only|
+|06|T03 4:5|Synthetic slot 6|Check dimensions only|
+|07|T03 4:5|Synthetic slot 7|Check dimensions only|
+|08|T04 4:5|Synthetic slot 8|Check dimensions only|
+|09|T04 4:5|Synthetic slot 9|Check dimensions only|
+|10|T05 4:5|Synthetic slot 10|Check dimensions only|
+|11|T05 4:5|Synthetic slot 11|Check dimensions only|
+|12|T06 1:1|Synthetic slot 12|Check dimensions only|
+|13|T06 1:1|Synthetic slot 13|Check dimensions only|
+|14|T06 1:1|Synthetic slot 14|Check dimensions only|
+|15|T07 4:5|Synthetic slot 15|Check dimensions only|
+|16|T07 4:5|Synthetic slot 16|Check dimensions only|
+|17|T07 4:5|Synthetic slot 17|Check dimensions only|
+|18|T08 4:5|Synthetic slot 18|Check dimensions only|
+|19|T09 4:5|Synthetic slot 19|Check dimensions only|
+|20|T09 4:5|Synthetic slot 20|Check dimensions only|
+|21|T10 1:1|Synthetic slot 21|Check dimensions only|
+|22|T11 4:5|Synthetic slot 22|Check dimensions only|
+|23|T11 5:4|Synthetic slot 23|Check dimensions only|
+|24|T12 1:6|Synthetic slot 24|Check dimensions only|

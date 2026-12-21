@@ -1,5 +1,10 @@
 # IP Commercial Design Skill V4.0
 
+## 下载与安装
+
+- [下载 V4.0 完整安装包](downloads/VVAZ_Commercial_Design_Skill_V4.0_Public.zip?raw=true)（含 6 个 Skill）。解压后用 Codex 打开包含 `.agents` 的目录，输入 `$ip-graphic-design` 加上你的任务。
+- [下载旗舰消费电子风格包 1.0](downloads/Premium_Consumer_Electronics_可选风格包_1.0.zip?raw=true)（可选）。将解压后的 `premium-consumer-electronics` 文件夹放进项目的 `.agents/skills/`，需要时用 `$premium-consumer-electronics` 调用。[查看使用说明](optional/premium-consumer-electronics/README.md)
+
 本项目由 [vvaz4](https://github.com/vvaz4) 发起、设计、测试及维护，开发过程使用 OpenAI Codex 和 ChatGPT 辅助。项目采用 [MIT License](LICENSE)。
 
 基于Gpt image面向广告、电商图、商品视觉与包装的自主设计 Skill。相同工具与专业分工支持三种模式分别为：真实生产、商业概念和创意探索。参考图、版本与历史模板按授权使用；不规定默认风格或固定构图。完成时会给你提交可编辑的白底图与全部图形文件。自由度非常高。
