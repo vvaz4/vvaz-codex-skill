@@ -30,7 +30,7 @@ class Profile(unittest.TestCase):
             self.assertEqual((root.get('width'),root.get('height'),root.get('viewBox')),('1000',str(h),f'0 0 1000 {h}'),path.name)
         for n,slots in [('18-T08',['mirror','box','sticker','card']),('21-T10',['group']),('22-T11',['front']),('23-T11',['back','side'])]:
             self.assertEqual([g.get('id') for g in self.parts(self.read(n),'artwork')],slots)
-        p=json.loads((ROOT/PROJECT/'fixture-palette.json').read_text())
+        p=json.loads((ROOT/PROJECT/'fixture-palette.json').read_text(encoding='utf-8'))
         hero=self.read('01-T01');back=self.parts(hero,'background')
         self.assertEqual(back[0].get('fill'),p['retail']['shell'])
         self.assertEqual(back[1].get('fill'),p['retail']['warmWhite'])
@@ -41,18 +41,18 @@ class Profile(unittest.TestCase):
         self.assertIn('does not match',self.runcli('T01','--project','miku-day','--design-id','23','--proof',code=1).stderr)
         self.assertIn('proof-only',self.runcli('all','--project','miku-day','--template-opt-in',code=1).stderr)
     def test_generic_is_default_and_project_requires_explicit_selection(self):
-        fp=self.w/'job.json';fp.write_text(json.dumps({'product':'AURORA synthetic object'}))
+        fp=self.w/'job.json';fp.write_text(json.dumps({'product':'AURORA synthetic object'}), encoding='utf-8')
         self.runcli('T01','--job',fp,'--proof');self.assertEqual(self.read('T01').get('height'),'1200')
         self.runcli('T01','--project','miku-day','--job',fp,'--proof');self.assertEqual(self.read('01-T01').get('height'),'1000')
         self.runcli('T01','--project','generic','--job',fp,'--proof');self.assertEqual(self.read('T01').get('height'),'1200')
     def test_miku_ignores_no_unapproved_slots_or_palette(self):
         fp=self.w/'job.json';o={'project':'miku-day','T10':{'images':{'variant1':'fake.png'}}}
-        fp.write_text(json.dumps(o));self.assertIn('project slot',self.runcli('T10','--project','miku-day','--job',fp,'--proof',code=1).stderr)
-        fp.write_text(json.dumps({'project':'miku-day','T08':{'slots':'mirror 60 250 400 350;box 530 250 400 350;sticker 60 670 400 350;card 530 670 400 350;extra 0 0 10 10'}}))
+        fp.write_text(json.dumps(o), encoding='utf-8');self.assertIn('project slot',self.runcli('T10','--project','miku-day','--job',fp,'--proof',code=1).stderr)
+        fp.write_text(json.dumps({'project':'miku-day','T08':{'slots':'mirror 60 250 400 350;box 530 250 400 350;sticker 60 670 400 350;card 530 670 400 350;extra 0 0 10 10'}}), encoding='utf-8')
         self.assertIn('project slot',self.runcli('T08','--project','miku-day','--job',fp,'--proof',code=1).stderr)
-        fp.write_text(json.dumps({'project':'miku-day','palette':['not-an-object']}))
+        fp.write_text(json.dumps({'project':'miku-day','palette':['not-an-object']}), encoding='utf-8')
         self.assertIn('palette is locked',self.runcli('T01','--project','miku-day','--job',fp,'--proof',code=1).stderr)
-        fp.write_text(json.dumps({'project':'miku-day','palette':{'墨':'#222222'}}))
+        fp.write_text(json.dumps({'project':'miku-day','palette':{'墨':'#222222'}}), encoding='utf-8')
         self.assertIn('palette is locked',self.runcli('T01','--project','miku-day','--job',fp,'--proof',code=1).stderr)
     def test_missing_and_invalid_palette_do_not_fallback(self):
         local=self.w/'module';(local/'scripts').mkdir(parents=True);(local/PROJECT).mkdir(parents=True);(local/'references').mkdir()
@@ -60,11 +60,11 @@ class Profile(unittest.TestCase):
         for f in ['layouts.txt','miku-layouts.json','fixture-plan.md']:
             shutil.copy(ROOT/'references/layouts.txt',local/'references') if f=='layouts.txt' else shutil.copy(ROOT/PROJECT/f,local/PROJECT)
         self.assertIn('no generic fallback',self.runcli('T01','--project','miku-day','--proof',code=1).stderr)
-        p=json.loads((ROOT/PROJECT/'fixture-palette.json').read_text());p['retail']['paper']='wrong'
-        (local/PROJECT/'fixture-palette.json').write_text(json.dumps(p))
+        p=json.loads((ROOT/PROJECT/'fixture-palette.json').read_text(encoding='utf-8'));p['retail']['paper']='wrong'
+        (local/PROJECT/'fixture-palette.json').write_text(json.dumps(p), encoding='utf-8')
         self.assertIn('invalid color',self.runcli('T01','--project','miku-day','--proof',code=1).stderr)
         shutil.copy(ROOT/PROJECT/'fixture-palette.json',local/PROJECT)
-        profile=local/PROJECT/'miku-layouts.json';data=json.loads(profile.read_text());del data['paletteRoles']['红'];profile.write_text(json.dumps(data))
+        profile=local/PROJECT/'miku-layouts.json';data=json.loads(profile.read_text(encoding='utf-8'));del data['paletteRoles']['红'];profile.write_text(json.dumps(data), encoding='utf-8')
         self.assertIn('palette role alias',self.runcli('T01','--project','miku-day','--proof',code=1).stderr)
     def test_explicit_project_dir_cannot_activate_profile_on_its_own(self):
         self.assertIn('explicit legacy --project',self.runcli('T01','--project-dir',ROOT/PROJECT,'--proof',code=1).stderr)
@@ -72,7 +72,7 @@ class Profile(unittest.TestCase):
     def test_profile_plan_reference_cannot_escape_own_directory(self):
         local=self.w/'profile';shutil.copytree(ROOT/PROJECT,local)
         pick=local/'miku-layouts.json'
-        d=json.loads(pick.read_text());d['plan']='../fixture-plan.md';pick.write_text(json.dumps(d))
+        d=json.loads(pick.read_text(encoding='utf-8'));d['plan']='../fixture-plan.md';pick.write_text(json.dumps(d), encoding='utf-8')
         shutil.copy(ROOT/PROJECT/'fixture-plan.md',self.w)
         result=subprocess.run([sys.executable,str(self.script),'T01',str(self.w/'out'),'--project','miku-day',
                                '--project-dir',str(local),'--proof'],capture_output=True,text=True)
@@ -84,7 +84,7 @@ class Profile(unittest.TestCase):
         shutil.copy(self.script,local/'scripts');self.script=local/'scripts/compose.py'
         for f in ['layouts.txt','miku-layouts.json','fixture-plan.md','fixture-palette.json']:
             shutil.copy(ROOT/'references/layouts.txt',local/'references') if f=='layouts.txt' else shutil.copy(ROOT/PROJECT/f,local/PROJECT)
-        fp=local/PROJECT/'fixture-palette.json';p=json.loads(fp.read_text());p['retail']['shell']='#123456';fp.write_text(json.dumps(p))
+        fp=local/PROJECT/'fixture-palette.json';p=json.loads(fp.read_text(encoding='utf-8'));p['retail']['shell']='#123456';fp.write_text(json.dumps(p), encoding='utf-8')
         self.runcli('T01','--project','miku-day','--proof')
         self.assertEqual(self.parts(self.read('01-T01'),'background')[0].get('fill'),'#123456')
 if __name__=='__main__':unittest.main()

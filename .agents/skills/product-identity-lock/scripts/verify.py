@@ -249,7 +249,7 @@ def main(argv=None):
         result=verify(a.master, a.outputs, a.mode, a.creation_mode); code=0
     except (Invalid, OSError, ValueError, TypeError, KeyError, IndexError) as e:
         result={'status':'BLOCK','mode':a.mode,'error':str(e),'release_authorized':False}; code=2
-    print(json.dumps(result,ensure_ascii=False,indent=2) if a.json else result['status']+': '+str(result.get('error') or result.get('outputs') or result.get('pending_views')))
+    print(json.dumps(result, indent=2) if a.json else result['status']+': '+str(result.get('error') or result.get('outputs') or result.get('pending_views')))
     return code
 
 

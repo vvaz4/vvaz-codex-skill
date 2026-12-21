@@ -98,7 +98,14 @@ class Check(unittest.TestCase):
         self.out['file']='../cut.png';self.write();self.assert_block('local relative')
     def test_symlink_escape(self):
         with tempfile.TemporaryDirectory() as outside:
-            src=pathlib.Path(outside)/'a';src.write_bytes((self.root/'derived.png').read_bytes());(self.root/'link.png').symlink_to(src)
+            src = pathlib.Path(outside) / 'a'
+            src.write_bytes((self.root / 'derived.png').read_bytes())
+            try:
+                (self.root / 'link.png').symlink_to(src)
+            except OSError as error:
+                if getattr(error, 'winerror', None) == 1314:
+                    self.skipTest('Windows requires permission to create symbolic links')
+                raise
             self.out['file']='link.png';self.write();self.assert_block('out-of-project')
     def test_pending_project_example(self):
         result=gate.verify(P/'references/generic.pending.json',None,'review');self.assertEqual(result['status'],'PENDING');self.assertIn('front',result['pending_views'])

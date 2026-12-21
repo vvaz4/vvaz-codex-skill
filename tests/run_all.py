@@ -39,8 +39,8 @@ with TemporaryDirectory(prefix='ipcd-v4-') as tmp:
     archive=S/'visual-quality-review/archive.py'
     run(archive,t/'archive','60x40',source)
     run(archive,t/'archive','61x40',source)
-    good=json.loads((t/'archive/V01/manifest.json').read_text())[0]
-    bad=json.loads((t/'archive/V02/manifest.json').read_text())[0]
+    good=json.loads((t/'archive/V01/manifest.json').read_text('utf-8'))[0]
+    bad=json.loads((t/'archive/V02/manifest.json').read_text('utf-8'))[0]
     assert good['size_ok'] and not bad['size_ok']
     assert good['sha256']==hashlib.sha256(source.read_bytes()).hexdigest()
     assert (t/'archive/V01/contact.jpg').is_file()
@@ -51,9 +51,16 @@ assert manifest['version'] == '4.0.0' and manifest['cases_bundled'] is False
 assert set(manifest['creation_modes'])=={'commercial_production','commercial_concept','creative_exploration'}
 assert not any((R/p).exists() for p in ('optional-skills','compatibility','validation'))
 assert not any(S.rglob('projects'))
+# The GitHub checkout also contains Git metadata and two published downloads.
+downloads = {
+    R/'downloads/VVAZ_Commercial_Design_Skill_V4.0_Public.zip',
+    R/'downloads/Premium_Consumer_Electronics_可选风格包_1.0.zip',
+}
 for p in R.rglob('*'):
+    if p.is_relative_to(R/'.git'):
+        continue
     assert not p.is_symlink(), p.name
-    if not p.is_file(): continue
+    if not p.is_file() or p in downloads: continue
     assert p.suffix.lower() not in {'.jpg','.jpeg','.png','.webp','.ttf','.otf','.woff','.pdf','.zip'},p.name
     # Guard against accidental redistribution of project content or user paths.
     if p==Path(__file__).resolve(): continue
